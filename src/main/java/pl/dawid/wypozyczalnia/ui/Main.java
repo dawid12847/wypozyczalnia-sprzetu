@@ -21,6 +21,7 @@ public class Main {
                 new InMemorySprzetRepository(),
                 new InMemoryWypozyczenieRepository()
         );
+        DaneStartowe.zaladuj(service);
 
         Scanner scanner = new Scanner(System.in);
         boolean dziala = true;
