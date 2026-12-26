@@ -5,7 +5,6 @@ import pl.dawid.wypozyczalnia.domain.IdSprzetu;
 import pl.dawid.wypozyczalnia.domain.KategoriaSprzetu;
 import pl.dawid.wypozyczalnia.domain.Klient;
 import pl.dawid.wypozyczalnia.domain.Kwota;
-import pl.dawid.wypozyczalnia.domain.SprzetSportowy;
 import pl.dawid.wypozyczalnia.domain.StatusSprzetu;
 import pl.dawid.wypozyczalnia.domain.Wypozyczenie;
 import pl.dawid.wypozyczalnia.infrastructure.InMemorySprzetRepository;
