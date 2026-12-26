@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WypozyczenieTest {
 
-    private SprzetSportowy przykładowySprzet() {
+    private SprzetSportowy przykladowySprzet() {
         return new SprzetSportowy(
                 new IdSprzetu("S-01"),
                 "Deska SUP Touring",
@@ -20,14 +20,14 @@ class WypozyczenieTest {
         );
     }
 
-    private Klient przykładowyKlient() {
+    private Klient przykladowyKlient() {
         return new Klient("K-01", "Piotr", "Zielinski", "piotr@example.com");
     }
 
     @Test
     void powinienWyznaczycMinimalnieJedenDzienPrzyTejSamejDacie() {
         LocalDate dzien = LocalDate.of(2026, 12, 26);
-        Wypozyczenie wyp = new Wypozyczenie("W-01", przykładowySprzet(), przykładowyKlient(), dzien, dzien);
+        Wypozyczenie wyp = new Wypozyczenie("W-01", przykladowySprzet(), przykladowyKlient(), dzien, dzien);
 
         assertEquals(1, wyp.liczbaDni());
         assertEquals(new BigDecimal("55.00"), wyp.obliczKoszt().wartosc());
@@ -39,13 +39,13 @@ class WypozyczenieTest {
         LocalDate koniec = LocalDate.of(2026, 12, 26);
 
         assertThrows(IllegalArgumentException.class,
-                () -> new Wypozyczenie("W-02", przykładowySprzet(), przykładowyKlient(), start, koniec));
+                () -> new Wypozyczenie("W-02", przykladowySprzet(), przykladowyKlient(), start, koniec));
     }
 
     @Test
     void powinienZablokowacPonowneZakonczenieWypozyczenia() {
         LocalDate start = LocalDate.of(2026, 12, 26);
-        Wypozyczenie wyp = new Wypozyczenie("W-03", przykładowySprzet(), przykładowyKlient(), start, start.plusDays(2));
+        Wypozyczenie wyp = new Wypozyczenie("W-03", przykladowySprzet(), przykladowyKlient(), start, start.plusDays(2));
 
         wyp.zakoncz();
         assertTrue(wyp.isZakonczone());
